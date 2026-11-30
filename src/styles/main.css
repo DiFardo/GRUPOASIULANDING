@@ -20,3 +20,6 @@
   @import "./buttons.css";
   @import "./asiu.css";
 }
+
+/* Modo claro (fuera de capas para tener prioridad) */
+@import "./theme-light.css";

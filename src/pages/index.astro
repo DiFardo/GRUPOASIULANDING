@@ -16,7 +16,8 @@ const companies = asiu.companies.items.map((c) => {
   return { ...c, logo: ext ? `/images/asiu/empresas/${c.slug}.${ext}` : "" };
 });
 
-const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(contact.map_query)}&z=16&output=embed`;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const mapSrc =`https://maps.google.com/maps?q=${encodeURIComponent(contact.map_query)}&z=16&output=embed`;
 const marquee = [...companies, ...companies, ...companies, ...companies];
 ---
 
@@ -35,7 +36,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
         <div class="lg:col-6 max-lg:text-center">
           <span
             data-reveal
-            class="inline-flex items-center gap-2 mb-6 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm text-white"
+            class="inline-flex items-center gap-2 mb-6 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm text-text-light"
           >
             <span class="relative flex size-2">
               <span class="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75"></span>
@@ -46,7 +47,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
           <h1
             data-reveal
             data-delay="100"
-            class="mb-7 text-h3 lg:text-[3.6rem] leading-[1.08] text-white"
+            class="mb-7 text-h3 lg:text-[3.6rem] leading-[1.08] text-text-light"
             set:html={markdownify(hero.title)}
           />
           <p data-reveal data-delay="200" class="mb-10 text-lg max-w-xl max-lg:mx-auto">
@@ -66,7 +67,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
             {
               hero.stats.map((st) => (
                 <div class="rounded-2xl border border-border bg-light/70 backdrop-blur px-3 py-4 text-center">
-                  <p class="text-h4 font-secondary font-bold text-white">
+                  <p class="text-h4 font-secondary font-bold text-text-light">
                     <span data-count={st.value} data-suffix={st.suffix}>0</span>
                   </p>
                   <p class="text-xs text-text-dark">{st.label}</p>
@@ -141,7 +142,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
   </section>
 
   <!-- ================= MARQUEE LOGOS (banda blanca) ================= -->
-  <section id="marcas" class="bg-white py-12 scroll-mt-24">
+  <section id="marcas" class="asiu-band bg-white py-12 scroll-mt-24">
     <p class="text-center text-sm font-semibold uppercase tracking-[0.3em] text-primary-light mb-6">
       Empresas que forman parte de Grupo ASIU
     </p>
@@ -182,7 +183,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
               </div>
               <div>
                 <p class="text-sm text-text-dark">Fundadores</p>
-                <p class="text-white text-lg font-semibold">{history.founders}</p>
+                <p class="text-text-light text-lg font-semibold">{history.founders}</p>
               </div>
             </div>
           </div>
@@ -199,7 +200,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                     </span>
                     <div class="asiu-spot rounded-3xl border border-border bg-light/60 p-6 transition hover:border-primary/50">
                       <p class="text-xs text-primary uppercase tracking-[0.3em] mb-1">Etapa {i + 1}</p>
-                      <h3 class="text-h5 text-white mb-1">{m.title}</h3>
+                      <h3 class="text-h5 text-text-light mb-1">{m.title}</h3>
                       <p>{m.content}</p>
                     </div>
                   </li>
@@ -230,7 +231,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                     <DynamicIcon icon={s.icon} />
                   </span>
                   <span>
-                    <span class="block text-white text-lg font-semibold">{s.title}</span>
+                    <span class="block text-text-light text-lg font-semibold">{s.title}</span>
                     <span class="block text-sm text-text-dark">Sector {String(i + 1).padStart(2, "0")}</span>
                   </span>
                   <DynamicIcon icon="FaChevronRight" className="ml-auto text-text-dark" />
@@ -252,11 +253,11 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                   <p class="text-primary text-sm uppercase tracking-[0.3em] mb-2">
                     Sector {String(i + 1).padStart(2, "0")}
                   </p>
-                  <h3 class="text-h3 text-white mb-4">{s.title}</h3>
+                  <h3 class="text-h3 text-text-light mb-4">{s.title}</h3>
                   <p class="text-lg mb-8 max-w-lg">{s.content}</p>
                   <ul class="flex flex-wrap gap-3">
                     {s.points.map((p) => (
-                      <li class="inline-flex items-center gap-2 rounded-full border border-border bg-body px-4 py-2 text-sm text-white">
+                      <li class="inline-flex items-center gap-2 rounded-full border border-border bg-body px-4 py-2 text-sm text-text-light">
                         <DynamicIcon icon="FaCircleCheck" className="text-primary" />
                         {p}
                       </li>
@@ -291,7 +292,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                       <span class="asiu-slide-anim inline-flex items-center gap-2 rounded-full bg-primary/15 px-4 py-1.5 text-sm text-primary" style="--i:0">
                         <DynamicIcon icon={s.icon} /> {s.tag}
                       </span>
-                      <h3 class="asiu-slide-anim mt-5 mb-4 text-h3 lg:text-h2 text-white" style="--i:1">{s.title}</h3>
+                      <h3 class="asiu-slide-anim mt-5 mb-4 text-h3 lg:text-h2 text-text-light" style="--i:1">{s.title}</h3>
                       <p class="asiu-slide-anim text-lg mb-8 max-w-md" style="--i:2">{s.content}</p>
                       <a
                         href={s.link}
@@ -322,7 +323,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
         </div>
 
         <div class="mt-6 flex items-stretch gap-3">
-          <button type="button" data-slide-prev aria-label="Anterior" class="grid w-14 shrink-0 place-items-center rounded-[1.25rem] border border-border bg-light text-white transition hover:bg-primary hover:border-primary">
+          <button type="button" data-slide-prev aria-label="Anterior" class="grid w-14 shrink-0 place-items-center rounded-[1.25rem] border border-border bg-light text-text-light transition hover:bg-primary hover:text-white hover:border-primary">
             <DynamicIcon icon="FaArrowLeft" />
           </button>
           <div class="grid flex-1 grid-cols-3 gap-3">
@@ -333,7 +334,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                   <DynamicIcon icon={s.icon} />
                 </span>
                 <span class="text-left max-sm:hidden">
-                  <span class="block text-white font-semibold leading-tight">{s.title}</span>
+                  <span class="block text-text-light font-semibold leading-tight">{s.title}</span>
                   <span class="block text-xs text-text-dark">{s.tag}</span>
                 </span>
                 <span class="asiu-thumb-bar"></span>
@@ -384,7 +385,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                     </span>
                   </div>
                   <span class="mb-2 w-fit rounded-full bg-primary/15 px-3 py-1 text-xs text-primary">{c.sector}</span>
-                  <h3 class="text-h5 text-white mb-2">{c.name}</h3>
+                  <h3 class="text-h5 text-text-light mb-2">{c.name}</h3>
                   <p class="text-sm text-text-dark mb-6">{c.content}</p>
                   <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
                     <span class="text-sm text-text-dark">Parte de Grupo ASIU</span>
@@ -397,7 +398,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                             rel="noopener noreferrer"
                             aria-label={l.label}
                             title={l.label}
-                            class="grid size-9 place-items-center rounded-full border border-border text-white transition hover:bg-primary hover:border-primary"
+                            class="grid size-9 place-items-center rounded-full border border-border text-text-light transition hover:bg-primary hover:text-white hover:border-primary"
                           >
                             <DynamicIcon icon={l.icon} />
                           </a>
@@ -415,7 +416,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
           <div class="flex gap-2" data-carousel-dots></div>
           <div class="asiu-progress flex-1"><span data-carousel-progress></span></div>
           <div class="flex gap-3">
-            <button type="button" data-carousel-prev aria-label="Anterior" class="grid size-12 place-items-center rounded-full border border-border text-white transition hover:bg-primary hover:border-primary">
+            <button type="button" data-carousel-prev aria-label="Anterior" class="grid size-12 place-items-center rounded-full border border-border text-text-light transition hover:bg-primary hover:text-white hover:border-primary">
               <DynamicIcon icon="FaArrowLeft" />
             </button>
             <button type="button" data-carousel-next aria-label="Siguiente" class="grid size-12 place-items-center rounded-full bg-primary text-white transition hover:brightness-125">
@@ -437,10 +438,10 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
         {
           values.items.map((v, i) => (
             <div class="asiu-spot group rounded-4xl border border-border bg-light p-8 transition duration-500 hover:-translate-y-2 hover:border-primary/60" data-reveal data-delay={i * 100}>
-              <div class="mb-8 grid size-14 place-items-center rounded-2xl bg-white text-primary-light text-xl transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+              <div class="asiu-value-icon mb-8 grid size-14 place-items-center rounded-2xl bg-white text-primary-light text-xl transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                 <DynamicIcon icon={v.icon} />
               </div>
-              <h3 class="text-h6 text-white mb-3">{v.title}</h3>
+              <h3 class="text-h6 text-text-light mb-3">{v.title}</h3>
               <p class="text-sm">{v.content}</p>
             </div>
           ))
@@ -463,7 +464,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
           <ul class="space-y-3">
             {
               team.points.map((p, i) => (
-                <li data-reveal="left" data-delay={300 + i * 100} class="flex items-center gap-3 text-white">
+                <li data-reveal="left" data-delay={300 + i * 100} class="flex items-center gap-3 text-text-light">
                   <span class="grid size-8 place-items-center rounded-full bg-primary text-white text-sm">
                     <DynamicIcon icon="FaCheck" />
                   </span>
@@ -521,7 +522,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                 </span>
                 <div>
                   <p class="text-sm text-text-dark">Oficina principal</p>
-                  <p class="text-white">{contact.address}</p>
+                  <p class="text-text-light">{contact.address}</p>
                 </div>
               </li>
               {
@@ -532,7 +533,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                     </span>
                     <div>
                       <p class="text-sm text-text-dark">Teléfono</p>
-                      <a class="text-white hover:text-primary" href={`tel:${p}`}>{p}</a>
+                      <a class="text-text-light hover:text-primary" href={`tel:${p}`}>{p}</a>
                     </div>
                   </li>
                 ))
@@ -545,7 +546,7 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                     </span>
                     <div>
                       <p class="text-sm text-text-dark">Correo</p>
-                      <a class="text-white hover:text-primary" href={`mailto:${contact.email}`}>{contact.email}</a>
+                      <a class="text-text-light hover:text-primary" href={`mailto:${contact.email}`}>{contact.email}</a>
                     </div>
                   </li>
                 )
@@ -562,14 +563,19 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
               <iframe
                 title="Ubicación de Grupo ASIU"
                 src={mapSrc}
-                class="h-72 w-full grayscale invert-[.9] contrast-[.9]"
+                class="asiu-map h-72 w-full grayscale invert-[.9] contrast-[.9]"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
           </div>
         </div>
         <div class="lg:col-7" data-reveal="right">
-          <form class="h-full rounded-4xl border border-border bg-light p-8" action="#" method="POST">
+          <form id="asiu-contact-form" class="h-full rounded-4xl border border-border bg-light p-8" action="/api/contacto" method="POST" novalidate>
+            <!-- Honeypot anti-bots: debe quedar vacío -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label for="website">No llenar</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
                 <label class="form-label" for="nombre">Nombre</label>
@@ -596,8 +602,16 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
                 <textarea class="form-input" id="mensaje" name="mensaje" rows="7" placeholder="¿En qué podemos ayudarte?" required></textarea>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-shine mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2">
-              Enviar mensaje <DynamicIcon icon="FaPaperPlane" />
+            <!-- Cloudflare Turnstile -->
+            <div class="mt-6">
+              <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired" data-theme="dark" data-turnstile-themed data-language="es"></div>
+              <input type="hidden" id="cf-turnstile-response" name="cf-turnstile-response" value="" />
+            </div>
+
+            <div data-form-status role="status" aria-live="polite" class="hidden mt-6 rounded-2xl border px-5 py-4 text-base"></div>
+
+            <button type="submit" data-form-submit class="btn btn-primary btn-shine mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+              <span data-submit-label>Enviar mensaje</span> <DynamicIcon icon="FaPaperPlane" />
             </button>
           </form>
         </div>
@@ -611,4 +625,89 @@ const marquee = [...companies, ...companies, ...companies, ...companies];
   </button>
 
   <script is:inline defer src="/scripts/asiu.js"></script>
+
+  <!-- Cloudflare Turnstile: el callback se define ANTES de cargar la API (igual que el login de finalasiu) -->
+  <script is:inline>
+    window.turnstileToken = "";
+    window.onTurnstileSuccess = function (token) {
+      window.turnstileToken = token;
+      var input = document.getElementById("cf-turnstile-response");
+      if (input) input.value = token;
+    };
+    // El widget toma el tema actual (claro/oscuro) al cargar
+    var tsWidget = document.querySelector("[data-turnstile-themed]");
+    if (tsWidget) tsWidget.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+    window.onTurnstileExpired = function () {
+      window.turnstileToken = "";
+      var input = document.getElementById("cf-turnstile-response");
+      if (input) input.value = "";
+    };
+  </script>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById("asiu-contact-form");
+      if (!form) return;
+      var statusEl = form.querySelector("[data-form-status]");
+      var btn = form.querySelector("[data-form-submit]");
+      var label = form.querySelector("[data-submit-label]");
+
+      function showStatus(ok, msg) {
+        statusEl.textContent = msg;
+        statusEl.className =
+          "mt-6 rounded-2xl border px-5 py-4 text-base " +
+          (ok ? "bg-green-500/10 border-green-500/30 text-green-400" : "bg-red-500/10 border-red-500/30 text-red-400");
+      }
+      function setLoading(on) {
+        btn.disabled = on;
+        label.textContent = on ? "Enviando…" : "Enviar mensaje";
+      }
+      function resetTurnstile() {
+        window.onTurnstileExpired();
+        if (typeof turnstile !== "undefined") turnstile.reset();
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(form).entries());
+
+        if (!data.nombre.trim() || !data.correo.trim() || !data.mensaje.trim()) {
+          showStatus(false, "Completa tu nombre, correo y mensaje.");
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.correo.trim())) {
+          showStatus(false, "El correo ingresado no es válido.");
+          return;
+        }
+        var token = window.turnstileToken || data["cf-turnstile-response"];
+        if (!token) {
+          showStatus(false, "Completa la verificación de seguridad antes de enviar.");
+          return;
+        }
+        data["cf-turnstile-response"] = token;
+
+        setLoading(true);
+        try {
+          var res = await fetch(form.action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+          var json = await res.json().catch(function () { return {}; });
+          if (res.ok && json.success) {
+            showStatus(true, json.mensaje || "¡Mensaje enviado!");
+            form.reset();
+          } else {
+            showStatus(false, json.mensaje || "No se pudo enviar el mensaje. Inténtalo nuevamente.");
+          }
+        } catch (err) {
+          showStatus(false, "Error de conexión. Revisa tu internet e inténtalo nuevamente.");
+        } finally {
+          setLoading(false);
+          resetTurnstile();
+        }
+      });
+    })();
+  </script>
 </Base>

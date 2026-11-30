@@ -29,7 +29,7 @@ const { title, meta_title, description, image, noindex, canonical } =
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <!-- google tag manager -->
     {
@@ -40,16 +40,38 @@ const { title, meta_title, description, image, noindex, canonical } =
     <link rel="shortcut icon" href={config.site.favicon} />
     <meta name="theme-name" content="automark-astro" />
     <meta name="msapplication-TileColor" content="#000000" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#fff"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#000"
-    />
+    <meta name="theme-color" content="#030407" />
+
+    <!-- Tema claro/oscuro: se aplica antes de pintar para evitar parpadeo.
+         Predeterminado: oscuro. La elección del usuario se guarda en localStorage. -->
+    <script is:inline>
+      (function () {
+        var KEY = "asiu-theme";
+        var COLORS = { dark: "#030407", light: "#f4f7fc" };
+        var root = document.documentElement;
+        function apply(t) {
+          root.setAttribute("data-theme", t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", COLORS[t]);
+        }
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        apply(saved === "light" ? "light" : "dark");
+
+        window.asiuSetTheme = function (t) {
+          root.classList.add("theme-switching");
+          apply(t);
+          try { localStorage.setItem(KEY, t); } catch (e) {}
+          setTimeout(function () { root.classList.remove("theme-switching"); }, 400);
+          window.dispatchEvent(new CustomEvent("asiu:theme", { detail: t }));
+        };
+        document.addEventListener("click", function (e) {
+          var btn = e.target.closest && e.target.closest("[data-theme-toggle]");
+          if (!btn) return;
+          window.asiuSetTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
+        });
+      })();
+    </script>
     <meta name="generator" content={Astro.generator} />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 

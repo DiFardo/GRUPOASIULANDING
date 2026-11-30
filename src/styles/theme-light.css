@@ -1,0 +1,175 @@
+/* ===========================================================
+   Grupo ASIU – Modo claro
+   El modo oscuro es el predeterminado (variables de theme.json).
+   Al poner <html data-theme="light"> se redefinen los tokens de
+   color y se ajustan los elementos con colores fijos.
+   =========================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-body: #f4f7fc;
+  --color-light: #ffffff;
+  --color-border: #dbe3ef;
+  --color-dark: #e4eaf4;
+  --color-text: #3b475c;
+  --color-text-dark: #5f6b82;
+  --color-text-light: #0b1424;
+}
+
+/* ---------- Transición suave al cambiar de tema ---------- */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease !important;
+}
+
+/* ---------- Logos según tema ---------- */
+.logo-on-light {
+  display: none !important;
+}
+[data-theme="light"] .logo-on-dark {
+  display: none !important;
+}
+[data-theme="light"] .logo-on-light {
+  display: inline-block !important;
+}
+
+/* ---------- Botón de cambio de tema ---------- */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-light) 70%, transparent);
+  backdrop-filter: blur(16px);
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.theme-toggle .icon-sun {
+  display: none;
+}
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: block;
+}
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ===========================================================
+   Ajustes de elementos con colores fijos (solo modo claro)
+   =========================================================== */
+[data-theme="light"] {
+  /* Hero */
+  .asiu-hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(15 23 42 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 23 42 / 0.06) 1px, transparent 1px);
+  }
+  .asiu-hero-glow {
+    opacity: 0.45;
+  }
+  .asiu-hero h1 strong,
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--color-primary-light) 0%, var(--color-primary) 50%, #5b8df5 100%);
+  }
+  .asiu-orbit-ring {
+    border-color: rgb(15 23 42 / 0.18);
+  }
+  .asiu-orbit-chip-inner > a {
+    border-color: var(--color-border);
+    box-shadow: 0 8px 20px -6px rgb(15 23 42 / 0.18);
+  }
+  .asiu-scroll-hint {
+    border-color: rgb(15 23 42 / 0.3);
+  }
+  .asiu-scroll-hint::after {
+    background: var(--color-text-light);
+  }
+
+  /* Banda de logos */
+  .asiu-band {
+    border-block: 1px solid var(--color-border);
+  }
+
+  /* Carruseles y sliders */
+  .asiu-dot {
+    background: rgb(15 23 42 / 0.18);
+  }
+  .asiu-dot.is-active {
+    background: var(--color-primary);
+  }
+  .asiu-progress {
+    background: rgb(15 23 42 / 0.1);
+  }
+  .asiu-slider-bg {
+    background:
+      radial-gradient(circle at 75% 50%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 55%),
+      linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px) 0 0 / 48px 48px;
+  }
+
+  /* Tarjetas: sombra sutil para separarlas del fondo */
+  .asiu-spot,
+  .asiu-thumb,
+  .asiu-tab,
+  .asiu-card {
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  }
+  .asiu-spot::before {
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 45%);
+  }
+
+  /* Íconos de valores (fondo blanco en oscuro) */
+  .asiu-value-icon {
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    color: var(--color-primary);
+  }
+
+  /* Mapa: sin inversión de colores */
+  .asiu-map {
+    filter: grayscale(0.25);
+  }
+
+  /* Navegación */
+  .navbar-nav {
+    box-shadow: 0 8px 30px -12px rgb(15 23 42 / 0.18);
+  }
+
+  /* Footer */
+  footer hr {
+    background-image: linear-gradient(to right, transparent 25%, rgb(15 23 42 / 0.2), transparent 75%);
+  }
+  .social-icons li a {
+    background: rgb(15 23 42 / 0.06);
+  }
+  .social-icons li a:hover {
+    background: rgb(15 23 42 / 0.12);
+  }
+
+  /* Formulario */
+  .form-input {
+    background-image: none;
+    background-color: var(--color-body);
+  }
+}

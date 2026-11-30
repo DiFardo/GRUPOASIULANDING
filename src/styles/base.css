@@ -12,7 +12,7 @@ h3,
 h4,
 h5,
 h6 {
-  @apply font-secondary font-bold leading-tight text-white;
+  @apply font-secondary font-bold leading-tight text-text-light;
 }
 
 h1,
@@ -47,7 +47,7 @@ h6,
 
 b,
 strong {
-  @apply font-semibold text-white;
+  @apply font-semibold text-text-light;
 }
 
 code {

@@ -79,6 +79,7 @@
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
       for (const n of nodes) {
         n.x += n.vx;
         n.y += n.vy;
@@ -107,13 +108,17 @@
         }
         const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
         if (md < 180) {
-          ctx.strokeStyle = `rgba(255,255,255,${(1 - md / 180) * 0.5})`;
+          ctx.strokeStyle = isLight
+            ? `rgba(22,64,154,${(1 - md / 180) * 0.5})`
+            : `rgba(255,255,255,${(1 - md / 180) * 0.5})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
-        ctx.fillStyle = md < 180 ? "#ffffff" : "rgba(120,160,255,0.9)";
+        ctx.fillStyle = isLight
+          ? (md < 180 ? "#16409A" : "rgba(47,111,237,0.75)")
+          : (md < 180 ? "#ffffff" : "rgba(120,160,255,0.9)");
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();

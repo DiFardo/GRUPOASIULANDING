@@ -24,7 +24,7 @@
 }
 
 .nav-link {
-  @apply text-white hover:text-primary block p-3 cursor-pointer font-normal transition lg:px-2 lg:py-3;
+  @apply text-text-light hover:text-primary block p-3 cursor-pointer font-normal transition lg:px-2 lg:py-3;
 }
 
 .nav-dropdown {

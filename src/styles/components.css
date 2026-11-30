@@ -52,7 +52,7 @@
   @apply inline-block;
 }
 .social-icons li a {
-  @apply flex size-11 items-center justify-center rounded-full bg-white/5 hover:bg-white/20 text-center leading-9 text-white text-lg transition-all duration-200;
+  @apply flex size-11 items-center justify-center rounded-full bg-white/5 hover:bg-white/20 text-center leading-9 text-text-light text-lg transition-all duration-200;
 }
 .social-icons li a svg {
   @apply size-5;
@@ -145,7 +145,7 @@
   @apply max-h-0 overflow-hidden px-8 py-0 text-text;
 }
 .accordion.active .accordion-header {
-  @apply text-white border-border;
+  @apply text-text-light border-border;
 }
 .accordion.active .accordion-icon {
   @apply rotate-0;
@@ -174,7 +174,7 @@
 /* content style */
 .content {
   @apply prose max-w-none;
-  @apply prose-headings:mb-[.3em] prose-headings:mt-[.6em] prose-headings:text-white;
+  @apply prose-headings:mb-[.3em] prose-headings:mt-[.6em] prose-headings:text-text-light;
   @apply prose-h1:text-h1-sm md:prose-h1:text-h1;
   @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
   @apply prose-h3:text-h3-sm md:prose-h3:text-h3;
@@ -269,9 +269,9 @@ ul.green-tick-list {
 
 /* Footer */
 .footer-label {
-  @apply text-white text-h6 font-semibold mb-11;
+  @apply text-text-light text-h6 font-semibold mb-11;
 }
 
 .footer-link {
-  @apply text-text hover:text-white transition-colors duration-200;
+  @apply text-text hover:text-primary transition-colors duration-200;
 }

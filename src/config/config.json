@@ -8,7 +8,8 @@
     "logo": "/images/asiu/logo-asiu-blanco.png",
     "logo_width": "150",
     "logo_height": "40",
-    "logo_text": "Grupo ASIU"
+    "logo_text": "Grupo ASIU",
+    "logo_light": "/images/asiu/logo-asiu-negro.png"
   },
   "settings": {
     "sticky_header": true
