@@ -1,0 +1,274 @@
+{
+  "hero": {
+    "badge": "Grupo empresarial · Chiclayo, Lambayeque – Perú",
+    "title": "Un grupo, <strong>muchas empresas</strong> que mueven el norte del Perú",
+    "content": "Grupo ASIU integra empresas de transporte, comercialización, servicios digitales y construcción. Nacimos en Chiclayo como un negocio familiar y hoy crecemos junto a nuestra región.",
+    "button_primary": {
+      "label": "Conoce nuestras empresas",
+      "link": "#empresas"
+    },
+    "button_secondary": {
+      "label": "Contáctanos",
+      "link": "#contacto"
+    },
+    "stats": [
+      {
+        "value": 6,
+        "suffix": "",
+        "label": "Empresas en el grupo"
+      },
+      {
+        "value": 4,
+        "suffix": "",
+        "label": "Sectores estratégicos"
+      },
+      {
+        "value": 100,
+        "suffix": "%",
+        "label": "Capital peruano"
+      }
+    ]
+  },
+  "history": {
+    "title": "De un taller familiar a un <strong>grupo empresarial</strong>",
+    "content": "Grupo ASIU fue fundado por Segundo Chambergo y Magali Asiu. Todo empezó en un taller de tapicería en Chiclayo, donde el trabajo bien hecho y la confianza de los clientes fueron la base para crecer. Con los años el negocio se diversificó hacia la venta y el ensamblaje de motocicletas, y luego hacia el transporte, el marketing digital y la construcción.",
+    "founders": "Segundo Chambergo & Magali Asiu",
+    "milestones": [
+      {
+        "icon": "FaCouch",
+        "title": "Taller de tapicería",
+        "content": "El origen del grupo: un taller familiar en Chiclayo."
+      },
+      {
+        "icon": "FaMotorcycle",
+        "title": "Vehículos menores",
+        "content": "Venta, ensamblaje y fabricación de motos, mototaxis y motocargas."
+      },
+      {
+        "icon": "FaTruckFast",
+        "title": "Transporte",
+        "content": "Servicios de transporte, carga y flota."
+      },
+      {
+        "icon": "FaBullhorn",
+        "title": "Servicios digitales",
+        "content": "Marketing digital para impulsar negocios."
+      },
+      {
+        "icon": "FaHelmetSafety",
+        "title": "Construcción",
+        "content": "Proyectos de construcción e infraestructura."
+      }
+    ]
+  },
+  "sectors": {
+    "title": "Presencia en <strong>sectores clave</strong>",
+    "content": "Diversificamos para crecer con solidez: cada unidad de negocio aporta experiencia y respaldo a las demás.",
+    "items": [
+      {
+        "icon": "FaTruckFast",
+        "title": "Transporte",
+        "content": "Soluciones de transporte de carga y gestión de flota para conectar el norte del país con el resto del Perú.",
+        "points": [
+          "Transporte de carga",
+          "Gestión de flota",
+          "Cobertura regional"
+        ]
+      },
+      {
+        "icon": "FaMotorcycle",
+        "title": "Comercialización",
+        "content": "Fabricación y venta de mototaxis, motocargas y motocicletas, además de repuestos originales para el mercado regional.",
+        "points": [
+          "Mototaxis y motocargas",
+          "Motocicletas",
+          "Repuestos originales"
+        ]
+      },
+      {
+        "icon": "FaLaptopCode",
+        "title": "Servicios digitales",
+        "content": "Marketing digital y presencia en línea para empresas que quieren crecer y llegar a más clientes.",
+        "points": [
+          "Marketing digital",
+          "Redes sociales",
+          "Presencia web"
+        ]
+      },
+      {
+        "icon": "FaBuilding",
+        "title": "Construcción",
+        "content": "Ejecución de obras y proyectos de construcción con calidad, seguridad y responsabilidad.",
+        "points": [
+          "Obras civiles",
+          "Proyectos de infraestructura",
+          "Supervisión"
+        ]
+      }
+    ]
+  },
+  "companies": {
+    "title": "Nuestras <strong>empresas</strong>",
+    "content": "Un portafolio de empresas con rubros distintos y un mismo respaldo: Grupo ASIU.",
+    "_nota": "LOGOS: guarda el logo de cada empresa en public/images/asiu/empresas/ con el nombre del 'slug' (ej. icamar.png, fox-transportes.webp). Se detecta solo (png, jpg, jpeg, webp, svg). Si no existe, se muestra un monograma. Confirma 'sector' y 'content'.",
+    "items": [
+      {
+        "slug": "zoe-costa",
+        "name": "Zoe Costa",
+        "initials": "ZC",
+        "sector": "Fabricación de vehículos",
+        "content": "Fabricación y venta de vehículos menores: mototaxis y motocargas. Presente en Sullana, Chiclayo y Lima.",
+        "link": "",
+        "links": []
+      },
+      {
+        "slug": "asiu-selva",
+        "name": "Asiu Selva",
+        "initials": "AS",
+        "sector": "Comercialización",
+        "content": "Venta de motos y vehículos menores en la Amazonía: Tarapoto, Iquitos y Pucallpa.",
+        "link": "",
+        "links": []
+      },
+      {
+        "slug": "fox-transportes",
+        "name": "Transportes y Negocios Fox",
+        "initials": "FX",
+        "sector": "Transporte",
+        "content": "Transporte de carga y negocios logísticos del Grupo ASIU.",
+        "link": "",
+        "links": []
+      },
+      {
+        "slug": "icamar",
+        "name": "Icamar",
+        "initials": "IC",
+        "sector": "Repuestos",
+        "content": "Repuestos originales para mototaxis, motocargas y motocicletas.",
+        "link": "https://www.instagram.com/icamar.repuestos/",
+        "links": [
+          {
+            "icon": "FaFacebookF",
+            "url": "https://www.facebook.com/profile.php?id=61573086722408",
+            "label": "Facebook de Icamar"
+          },
+          {
+            "icon": "FaInstagram",
+            "url": "https://www.instagram.com/icamar.repuestos/",
+            "label": "Instagram de Icamar"
+          },
+          {
+            "icon": "FaWhatsapp",
+            "url": "https://wa.me/51975678920?text=Hola%2C%20necesito%20repuestos",
+            "label": "WhatsApp de Icamar"
+          }
+        ]
+      },
+      {
+        "slug": "chas",
+        "name": "CHAS",
+        "initials": "CH",
+        "sector": "Grupo ASIU",
+        "content": "Empresa integrante del Grupo ASIU.",
+        "link": "",
+        "links": []
+      },
+      {
+        "slug": "sach-chiclayo",
+        "name": "SACH Chiclayo",
+        "initials": "SA",
+        "sector": "Servicio técnico",
+        "content": "Taller y servicio técnico en Chiclayo.",
+        "link": "",
+        "links": []
+      }
+    ]
+  },
+  "values": {
+    "title": "¿Por qué <strong>Grupo ASIU</strong>?",
+    "items": [
+      {
+        "icon": "FaHandshake",
+        "title": "Confianza",
+        "content": "Una trayectoria construida desde un negocio familiar, cliente a cliente."
+      },
+      {
+        "icon": "FaLayerGroup",
+        "title": "Diversificación",
+        "content": "Varias empresas y rubros que se complementan y se respaldan entre sí."
+      },
+      {
+        "icon": "FaLocationDot",
+        "title": "Raíces en Lambayeque",
+        "content": "Nacimos en Chiclayo y apostamos por el desarrollo del norte del Perú."
+      },
+      {
+        "icon": "FaArrowTrendUp",
+        "title": "Visión de crecimiento",
+        "content": "Innovamos para abrir nuevas unidades de negocio y generar empleo."
+      }
+    ]
+  },
+  "cta": {
+    "title": "¿Quieres trabajar con nosotros?",
+    "content": "Ya seas cliente, proveedor o aliado, en Grupo ASIU encontrarás una empresa para ti.",
+    "button": {
+      "label": "Escríbenos",
+      "link": "#contacto"
+    }
+  },
+  "contact": {
+    "title": "Hablemos de tu <strong>próximo proyecto</strong>",
+    "content": "Escríbenos o visítanos en nuestra oficina principal en Chiclayo.",
+    "address": "Calle Carlos Castañeda N° 255, Chiclayo, Lambayeque – Perú",
+    "phones": [],
+    "email": "",
+    "whatsapp": "",
+    "map_query": "Carlos Castañeda 255, Chiclayo, Lambayeque, Perú"
+  },
+  "showcase": {
+    "title": "Lo que <strong>movemos</strong>",
+    "content": "Vehículos y repuestos que impulsan a miles de emprendedores y transportistas del norte y oriente del país.",
+    "slides": [
+      {
+        "tag": "Zoe Costa · Asiu Selva",
+        "title": "Mototaxis",
+        "content": "Vehículos menores para el transporte de pasajeros, fabricados y comercializados por las empresas del grupo.",
+        "image": "/images/asiu/fotos/mototaxi.webp",
+        "icon": "FaTaxi",
+        "link": "#empresas",
+        "cta": "Ver empresas"
+      },
+      {
+        "tag": "Zoe Costa · Asiu Selva",
+        "title": "Motocargas",
+        "content": "Resistencia y capacidad de carga para el trabajo diario en la ciudad y en el campo.",
+        "image": "/images/asiu/fotos/motocarga.webp",
+        "icon": "FaTruckRampBox",
+        "link": "#empresas",
+        "cta": "Ver empresas"
+      },
+      {
+        "tag": "Icamar",
+        "title": "Repuestos originales",
+        "content": "Neumáticos, rodamientos y repuestos originales para mototaxis y motos. Cotiza directamente por WhatsApp.",
+        "image": "/images/asiu/fotos/icamar-banner.webp",
+        "icon": "FaGears",
+        "link": "https://wa.me/51975678920?text=Hola%2C%20necesito%20repuestos",
+        "cta": "Cotizar en Icamar",
+        "wide": true
+      }
+    ]
+  },
+  "team": {
+    "title": "Personas que hacen <strong>crecer al grupo</strong>",
+    "content": "Detrás de cada empresa hay un equipo comprometido con el servicio, la calidad y la atención cercana a nuestros clientes.",
+    "image": "/images/asiu/fotos/equipo-neoinka.webp",
+    "caption": "",
+    "points": [
+      "Atención personalizada",
+      "Experiencia en el rubro automotor",
+      "Compromiso con la región"
+    ]
+  }
+}

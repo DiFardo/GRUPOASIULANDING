@@ -1,0 +1,7 @@
+{
+  "main": [
+    { "name": "facebook", "icon": "FaFacebookF", "link": "https://www.facebook.com/" },
+    { "name": "linkedin", "icon": "FaLinkedinIn", "link": "https://www.linkedin.com/" },
+    { "name": "instagram", "icon": "FaInstagram", "link": "https://www.instagram.com/" }
+  ]
+}

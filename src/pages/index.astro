@@ -1,0 +1,614 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import Base from "@/layouts/Base.astro";
+import DynamicIcon from "@/helpers/DynamicIcon";
+import asiu from "@/config/asiu.json";
+import { markdownify } from "@/lib/utils/textConverter";
+
+const { hero, history, sectors, values, cta, contact, showcase, team } = asiu;
+
+// Detecta automáticamente el logo de cada empresa en public/images/asiu/empresas/<slug>.<ext>
+const exts = ["svg", "png", "webp", "jpg", "jpeg"];
+const logoDir = path.join(process.cwd(), "public", "images", "asiu", "empresas");
+const companies = asiu.companies.items.map((c) => {
+  const ext = exts.find((e) => fs.existsSync(path.join(logoDir, `${c.slug}.${e}`)));
+  return { ...c, logo: ext ? `/images/asiu/empresas/${c.slug}.${ext}` : "" };
+});
+
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(contact.map_query)}&z=16&output=embed`;
+const marquee = [...companies, ...companies, ...companies, ...companies];
+---
+
+<Base
+  title="Grupo ASIU | Grupo empresarial en Chiclayo, Perú"
+  description="Grupo ASIU: grupo empresarial de Lambayeque con empresas en transporte, comercialización, servicios digitales y construcción."
+>
+  <!-- ================= HERO ================= -->
+  <section class="asiu-hero" id="inicio">
+    <canvas class="asiu-hero-canvas" data-network aria-hidden="true"></canvas>
+    <div class="asiu-hero-grid" aria-hidden="true"></div>
+    <div class="asiu-hero-glow" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="row items-center g-5">
+        <div class="lg:col-6 max-lg:text-center">
+          <span
+            data-reveal
+            class="inline-flex items-center gap-2 mb-6 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm text-white"
+          >
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-primary"></span>
+            </span>
+            {hero.badge}
+          </span>
+          <h1
+            data-reveal
+            data-delay="100"
+            class="mb-7 text-h3 lg:text-[3.6rem] leading-[1.08] text-white"
+            set:html={markdownify(hero.title)}
+          />
+          <p data-reveal data-delay="200" class="mb-10 text-lg max-w-xl max-lg:mx-auto">
+            {hero.content}
+          </p>
+          <div data-reveal data-delay="300" class="flex gap-4 items-center flex-wrap max-lg:justify-center">
+            <a class="btn btn-primary btn-shine inline-flex items-center gap-2" href={hero.button_primary.link}>
+              {hero.button_primary.label}
+              <DynamicIcon icon="FaArrowRight" />
+            </a>
+            <a class="btn btn-outline" href={hero.button_secondary.link}>
+              {hero.button_secondary.label}
+            </a>
+          </div>
+
+          <div data-reveal data-delay="400" class="mt-12 grid grid-cols-3 gap-3 max-w-lg max-lg:mx-auto">
+            {
+              hero.stats.map((st) => (
+                <div class="rounded-2xl border border-border bg-light/70 backdrop-blur px-3 py-4 text-center">
+                  <p class="text-h4 font-secondary font-bold text-white">
+                    <span data-count={st.value} data-suffix={st.suffix}>0</span>
+                  </p>
+                  <p class="text-xs text-text-dark">{st.label}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Órbita interactiva -->
+        <div class="lg:col-6 max-lg:mt-14 max-lg:mb-6" data-reveal="zoom" data-delay="200">
+          <div class="asiu-orbit" data-tilt>
+            <!-- anillo exterior: empresas -->
+            <div class="asiu-orbit-ring" style="--speed:60s">
+              {
+                companies.map((c, i) => (
+                  <div
+                    class="asiu-orbit-chip"
+                    style={`--angle:${(360 / companies.length) * i}deg; --rr:0.5;`}
+                  >
+                    <div class="asiu-orbit-chip-inner" style="--speed:60s">
+                      <a
+                        href="#empresas"
+                        title={c.name}
+                        class="grid size-16 sm:size-20 place-items-center rounded-full border border-white/15 bg-white shadow-lg overflow-hidden"
+                      >
+                        {c.logo ? (
+                          <img src={c.logo} alt={c.name} class="size-full object-contain p-2.5" loading="lazy" />
+                        ) : (
+                          <span class="font-secondary font-bold text-primary-light text-lg sm:text-xl">
+                            {c.initials}
+                          </span>
+                        )}
+                      </a>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <!-- anillo interior: sectores -->
+            <div class="asiu-orbit-ring" style="--inset:18%; --speed:40s; --dir:reverse">
+              {
+                sectors.items.map((s, i) => (
+                  <div
+                    class="asiu-orbit-chip"
+                    style={`--angle:${(360 / sectors.items.length) * i + 45}deg; --rr:0.32;`}
+                  >
+                    <div class="asiu-orbit-chip-inner" style="--speed:40s; --rdir:normal">
+                      <span
+                        title={s.title}
+                        class="grid size-11 sm:size-12 place-items-center rounded-full bg-light border border-primary/50 text-primary text-lg"
+                      >
+                        <DynamicIcon icon={s.icon} />
+                      </span>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <!-- núcleo -->
+            <div class="asiu-orbit-core">
+              <img src="/images/asiu/logo-asiu-blanco.png" alt="Grupo ASIU" class="w-[78%] h-auto" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#marcas" class="absolute bottom-8 left-1/2 -translate-x-1/2 max-lg:hidden" aria-label="Bajar">
+      <span class="asiu-scroll-hint block"></span>
+    </a>
+  </section>
+
+  <!-- ================= MARQUEE LOGOS (banda blanca) ================= -->
+  <section id="marcas" class="bg-white py-12 scroll-mt-24">
+    <p class="text-center text-sm font-semibold uppercase tracking-[0.3em] text-primary-light mb-6">
+      Empresas que forman parte de Grupo ASIU
+    </p>
+    <div class="asiu-marquee">
+      <div class="asiu-marquee-track" style="--marquee-speed:40s">
+        {
+          marquee.map((c) => (
+            <div class="grid h-24 w-52 shrink-0 place-items-center rounded-3xl border border-black/10 bg-white px-6 grayscale transition duration-500 hover:grayscale-0 hover:border-primary/40 hover:shadow-lg">
+              {c.logo ? (
+                <img src={c.logo} alt={c.name} class="max-h-16 max-w-full object-contain" loading="lazy" />
+              ) : (
+                <span class="font-secondary text-lg font-bold text-black whitespace-nowrap">{c.name}</span>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HISTORIA ================= -->
+  <section class="section relative overflow-hidden scroll-mt-24" id="historia">
+    <div class="container">
+      <div class="row g-5">
+        <div class="lg:col-5">
+          <div class="lg:sticky lg:top-32 max-lg:mb-12">
+            <span data-reveal class="text-primary font-semibold uppercase tracking-[0.3em] text-sm">Nuestra historia</span>
+            <h2
+              data-reveal
+              data-delay="100"
+              class="mt-4 mb-6 text-h3 lg:text-h2 hasHighlight"
+              set:html={markdownify(history.title)}
+            />
+            <p data-reveal data-delay="200" class="text-lg mb-8">{history.content}</p>
+            <div data-reveal data-delay="300" class="asiu-spot flex items-center gap-4 rounded-3xl border border-border bg-light p-5">
+              <div class="grid size-14 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-primary to-primary-light text-white text-xl">
+                <DynamicIcon icon="FaUsers" />
+              </div>
+              <div>
+                <p class="text-sm text-text-dark">Fundadores</p>
+                <p class="text-white text-lg font-semibold">{history.founders}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-6 lg:offset-1">
+          <div class="asiu-timeline" data-timeline>
+            <div class="asiu-timeline-line"><span></span></div>
+            <ol>
+              {
+                history.milestones.map((m, i) => (
+                  <li class="asiu-milestone relative pl-20 pb-12 last:pb-0" data-reveal="right" data-delay={i * 80}>
+                    <span class="asiu-milestone-dot absolute left-0 top-0 grid size-12 place-items-center rounded-full border border-border bg-light text-primary text-lg">
+                      <DynamicIcon icon={m.icon} />
+                    </span>
+                    <div class="asiu-spot rounded-3xl border border-border bg-light/60 p-6 transition hover:border-primary/50">
+                      <p class="text-xs text-primary uppercase tracking-[0.3em] mb-1">Etapa {i + 1}</p>
+                      <h3 class="text-h5 text-white mb-1">{m.title}</h3>
+                      <p>{m.content}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTORES (tabs interactivos) ================= -->
+  <section class="section relative overflow-hidden scroll-mt-24" id="sectores">
+    <div class="container">
+      <div class="section-intro centralize mb-14">
+        <h2 data-reveal class="title hasHighlight" set:html={markdownify(sectors.title)} />
+        <p data-reveal data-delay="100" class="subtitle">{sectors.content}</p>
+      </div>
+
+      <div class="asiu-tabs row g-4 items-stretch" data-tabs="6000">
+        <div class="lg:col-5" role="tablist" data-reveal="left">
+          <div class="flex flex-col gap-3">
+            {
+              sectors.items.map((s, i) => (
+                <button type="button" class="asiu-tab" data-tab role="tab" aria-selected={i === 0}>
+                  <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary text-xl">
+                    <DynamicIcon icon={s.icon} />
+                  </span>
+                  <span>
+                    <span class="block text-white text-lg font-semibold">{s.title}</span>
+                    <span class="block text-sm text-text-dark">Sector {String(i + 1).padStart(2, "0")}</span>
+                  </span>
+                  <DynamicIcon icon="FaChevronRight" className="ml-auto text-text-dark" />
+                  <span class="asiu-tab-bar"></span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <div class="lg:col-7" data-reveal="right">
+          <div class="relative h-full min-h-105 overflow-hidden rounded-4xl border border-border bg-light">
+            <div class="absolute -right-24 -top-24 size-96 rounded-full bg-radial from-primary/40 to-transparent to-70%"></div>
+            {
+              sectors.items.map((s, i) => (
+                <div class="asiu-panel relative p-8 lg:p-12" data-panel role="tabpanel">
+                  <div class="asiu-panel-icon mb-8 grid size-24 place-items-center rounded-3xl bg-linear-to-br from-primary to-primary-light text-white text-5xl shadow-[0_20px_60px_-10px_rgba(47,111,237,0.7)]">
+                    <DynamicIcon icon={s.icon} />
+                  </div>
+                  <p class="text-primary text-sm uppercase tracking-[0.3em] mb-2">
+                    Sector {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 class="text-h3 text-white mb-4">{s.title}</h3>
+                  <p class="text-lg mb-8 max-w-lg">{s.content}</p>
+                  <ul class="flex flex-wrap gap-3">
+                    {s.points.map((p) => (
+                      <li class="inline-flex items-center gap-2 rounded-full border border-border bg-body px-4 py-2 text-sm text-white">
+                        <DynamicIcon icon="FaCircleCheck" className="text-primary" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LO QUE MOVEMOS (slider de productos) ================= -->
+  <section class="section relative overflow-hidden scroll-mt-24" id="productos">
+    <div class="container">
+      <div class="section-intro centralize mb-12">
+        <h2 data-reveal class="title hasHighlight" set:html={markdownify(showcase.title)} />
+        <p data-reveal data-delay="100" class="subtitle">{showcase.content}</p>
+      </div>
+
+      <div class="asiu-slider" data-slider data-reveal="zoom" tabindex="0" aria-roledescription="carrusel" aria-label="Productos del Grupo ASIU">
+        <div class="relative overflow-hidden rounded-4xl border border-border bg-light">
+          <div class="asiu-slider-bg" aria-hidden="true"></div>
+          {
+            showcase.slides.map((s, i) => (
+              <div class={`asiu-slide ${s.wide ? "is-wide" : ""}`} data-slide aria-hidden={i !== 0}>
+                <div class="row items-center g-0">
+                  <div class={s.wide ? "col-12 lg:col-7 order-2 lg:order-1" : "lg:col-5 order-2 lg:order-1"}>
+                    <div class="p-8 lg:p-14">
+                      <span class="asiu-slide-anim inline-flex items-center gap-2 rounded-full bg-primary/15 px-4 py-1.5 text-sm text-primary" style="--i:0">
+                        <DynamicIcon icon={s.icon} /> {s.tag}
+                      </span>
+                      <h3 class="asiu-slide-anim mt-5 mb-4 text-h3 lg:text-h2 text-white" style="--i:1">{s.title}</h3>
+                      <p class="asiu-slide-anim text-lg mb-8 max-w-md" style="--i:2">{s.content}</p>
+                      <a
+                        href={s.link}
+                        target={s.link.startsWith("http") ? "_blank" : undefined}
+                        rel={s.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                        class="asiu-slide-anim btn btn-primary btn-shine inline-flex items-center gap-2"
+                        style="--i:3"
+                      >
+                        {s.cta} <DynamicIcon icon="FaArrowRight" />
+                      </a>
+                    </div>
+                  </div>
+                  <div class={s.wide ? "col-12 lg:col-5 order-1 lg:order-2" : "lg:col-7 order-1 lg:order-2"}>
+                    <div class="asiu-slide-media p-6 lg:p-10">
+                      <img
+                        src={s.image}
+                        alt={s.title}
+                        class={s.wide ? "w-full rounded-3xl shadow-2xl" : "asiu-float w-full max-h-105 object-contain drop-shadow-[0_30px_40px_rgba(47,111,237,0.35)]"}
+                        loading={i === 0 ? "eager" : "lazy"}
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 flex items-stretch gap-3">
+          <button type="button" data-slide-prev aria-label="Anterior" class="grid w-14 shrink-0 place-items-center rounded-[1.25rem] border border-border bg-light text-white transition hover:bg-primary hover:border-primary">
+            <DynamicIcon icon="FaArrowLeft" />
+          </button>
+          <div class="grid flex-1 grid-cols-3 gap-3">
+          {
+            showcase.slides.map((s, i) => (
+              <button type="button" data-slide-thumb class="asiu-thumb" aria-label={`Ver ${s.title}`}>
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">
+                  <DynamicIcon icon={s.icon} />
+                </span>
+                <span class="text-left max-sm:hidden">
+                  <span class="block text-white font-semibold leading-tight">{s.title}</span>
+                  <span class="block text-xs text-text-dark">{s.tag}</span>
+                </span>
+                <span class="asiu-thumb-bar"></span>
+              </button>
+            ))
+          }
+          </div>
+          <button type="button" data-slide-next aria-label="Siguiente" class="grid w-14 shrink-0 place-items-center rounded-[1.25rem] bg-primary text-white transition hover:brightness-125">
+            <DynamicIcon icon="FaArrowRight" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EMPRESAS (carrusel) ================= -->
+  <section class="section relative scroll-mt-24" id="empresas">
+    <div class="container">
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span data-reveal class="text-primary font-semibold uppercase tracking-[0.3em] text-sm">Portafolio</span>
+          <h2 data-reveal data-delay="100" class="mt-4 mb-3 text-h3 lg:text-h2 hasHighlight" set:html={markdownify(asiu.companies.title)} />
+          <p data-reveal data-delay="200" class="text-lg">{asiu.companies.content}</p>
+        </div>
+      </div>
+
+      <div data-reveal data-carousel data-autoplay="4000" tabindex="0" aria-roledescription="carrusel" aria-label="Empresas del Grupo ASIU" class="outline-none">
+        <div class="asiu-carousel-track" data-carousel-track>
+          {
+            companies.map((c, i) => {
+              return (
+                <article
+                  class="asiu-carousel-slide asiu-spot group flex flex-col rounded-4xl border border-border bg-light p-6 transition duration-500 hover:-translate-y-2 hover:border-primary/60"
+                >
+                  <div class="relative mb-6 grid h-44 place-items-center overflow-hidden rounded-3xl bg-white">
+                    {c.logo ? (
+                      <img src={c.logo} alt={`Logo ${c.name}`} class="max-h-28 max-w-[70%] object-contain transition duration-500 group-hover:scale-110" loading="lazy" draggable="false" />
+                    ) : (
+                      <div class="text-center transition duration-500 group-hover:scale-110">
+                        <span class="mx-auto mb-2 grid size-20 place-items-center rounded-2xl bg-linear-to-br from-primary to-primary-light font-secondary text-3xl font-extrabold text-white">
+                          {c.initials}
+                        </span>
+                        <span class="font-secondary font-bold text-black">{c.name}</span>
+                      </div>
+                    )}
+                    <span class="absolute right-3 top-3 rounded-full bg-black px-3 py-1 text-xs text-white">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <span class="mb-2 w-fit rounded-full bg-primary/15 px-3 py-1 text-xs text-primary">{c.sector}</span>
+                  <h3 class="text-h5 text-white mb-2">{c.name}</h3>
+                  <p class="text-sm text-text-dark mb-6">{c.content}</p>
+                  <div class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                    <span class="text-sm text-text-dark">Parte de Grupo ASIU</span>
+                    {c.links.length > 0 && (
+                      <div class="flex gap-2">
+                        {c.links.map((l) => (
+                          <a
+                            href={l.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={l.label}
+                            title={l.label}
+                            class="grid size-9 place-items-center rounded-full border border-border text-white transition hover:bg-primary hover:border-primary"
+                          >
+                            <DynamicIcon icon={l.icon} />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <div class="mt-4 flex items-center gap-6">
+          <div class="flex gap-2" data-carousel-dots></div>
+          <div class="asiu-progress flex-1"><span data-carousel-progress></span></div>
+          <div class="flex gap-3">
+            <button type="button" data-carousel-prev aria-label="Anterior" class="grid size-12 place-items-center rounded-full border border-border text-white transition hover:bg-primary hover:border-primary">
+              <DynamicIcon icon="FaArrowLeft" />
+            </button>
+            <button type="button" data-carousel-next aria-label="Siguiente" class="grid size-12 place-items-center rounded-full bg-primary text-white transition hover:brightness-125">
+              <DynamicIcon icon="FaArrowRight" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VALORES ================= -->
+  <section class="section relative overflow-hidden scroll-mt-24" id="valores">
+    <div class="container">
+      <div class="section-intro centralize mb-14">
+        <h2 data-reveal class="title hasHighlight" set:html={markdownify(values.title)} />
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {
+          values.items.map((v, i) => (
+            <div class="asiu-spot group rounded-4xl border border-border bg-light p-8 transition duration-500 hover:-translate-y-2 hover:border-primary/60" data-reveal data-delay={i * 100}>
+              <div class="mb-8 grid size-14 place-items-center rounded-2xl bg-white text-primary-light text-xl transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                <DynamicIcon icon={v.icon} />
+              </div>
+              <h3 class="text-h6 text-white mb-3">{v.title}</h3>
+              <p class="text-sm">{v.content}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="absolute inset-0 grid place-items-center -z-10">
+      <div class="size-180 bg-radial from-primary-light/30 to-transparent to-70% rounded-full"></div>
+    </div>
+  </section>
+
+  <!-- ================= EQUIPO ================= -->
+  <section class="section relative overflow-hidden" id="equipo">
+    <div class="container">
+      <div class="row items-center g-5">
+        <div class="lg:col-5">
+          <span data-reveal class="text-primary font-semibold uppercase tracking-[0.3em] text-sm">Nuestro equipo</span>
+          <h2 data-reveal data-delay="100" class="mt-4 mb-6 text-h3 lg:text-h2 hasHighlight" set:html={markdownify(team.title)} />
+          <p data-reveal data-delay="200" class="text-lg mb-8">{team.content}</p>
+          <ul class="space-y-3">
+            {
+              team.points.map((p, i) => (
+                <li data-reveal="left" data-delay={300 + i * 100} class="flex items-center gap-3 text-white">
+                  <span class="grid size-8 place-items-center rounded-full bg-primary text-white text-sm">
+                    <DynamicIcon icon="FaCheck" />
+                  </span>
+                  {p}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="lg:col-7" data-reveal="right">
+          <div class="asiu-team relative">
+            <div class="asiu-team-ring" aria-hidden="true"></div>
+            <div class="asiu-team-photo relative overflow-hidden rounded-4xl border border-white/10 bg-white shadow-[0_40px_100px_-20px_rgba(47,111,237,0.55)]">
+              <img src={team.image} alt="Equipo de Grupo ASIU" class="w-full object-cover transition duration-700 hover:scale-105" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="pb-10">
+    <div class="container">
+      <div class="asiu-cta relative overflow-hidden rounded-4xl px-8 py-14 lg:px-16 lg:py-20" data-reveal="zoom">
+        <div class="asiu-cta-lines" aria-hidden="true"></div>
+        <div class="relative flex flex-wrap items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <h2 class="text-h3 lg:text-h2 text-white mb-3">{cta.title}</h2>
+            <p class="text-lg text-white/85">{cta.content}</p>
+          </div>
+          <a href={cta.button.link} class="btn btn-shine bg-white text-black! font-semibold inline-flex items-center gap-2 hover:scale-105 transition">
+            {cta.button.label}
+            <DynamicIcon icon="FaArrowRight" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACTO ================= -->
+  <section class="section scroll-mt-24" id="contacto">
+    <div class="container">
+      <div class="section-intro centralize mb-14">
+        <h2 data-reveal class="title hasHighlight" set:html={markdownify(contact.title)} />
+        <p data-reveal data-delay="100" class="subtitle">{contact.content}</p>
+      </div>
+      <div class="row g-4">
+        <div class="lg:col-5" data-reveal="left">
+          <div class="h-full rounded-4xl border border-border bg-light p-8">
+            <ul class="space-y-6">
+              <li class="flex gap-4">
+                <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-white">
+                  <DynamicIcon icon="FaLocationDot" />
+                </span>
+                <div>
+                  <p class="text-sm text-text-dark">Oficina principal</p>
+                  <p class="text-white">{contact.address}</p>
+                </div>
+              </li>
+              {
+                contact.phones.map((p: string) => (
+                  <li class="flex gap-4">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-white">
+                      <DynamicIcon icon="FaPhone" />
+                    </span>
+                    <div>
+                      <p class="text-sm text-text-dark">Teléfono</p>
+                      <a class="text-white hover:text-primary" href={`tel:${p}`}>{p}</a>
+                    </div>
+                  </li>
+                ))
+              }
+              {
+                contact.email && (
+                  <li class="flex gap-4">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-white">
+                      <DynamicIcon icon="FaEnvelope" />
+                    </span>
+                    <div>
+                      <p class="text-sm text-text-dark">Correo</p>
+                      <a class="text-white hover:text-primary" href={`mailto:${contact.email}`}>{contact.email}</a>
+                    </div>
+                  </li>
+                )
+              }
+            </ul>
+            {
+              contact.whatsapp && (
+                <a class="btn btn-primary mt-8 inline-flex items-center gap-2" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                  <DynamicIcon icon="FaWhatsapp" /> Escríbenos por WhatsApp
+                </a>
+              )
+            }
+            <div class="mt-8 overflow-hidden rounded-3xl border border-border">
+              <iframe
+                title="Ubicación de Grupo ASIU"
+                src={mapSrc}
+                class="h-72 w-full grayscale invert-[.9] contrast-[.9]"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-7" data-reveal="right">
+          <form class="h-full rounded-4xl border border-border bg-light p-8" action="#" method="POST">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="form-label" for="nombre">Nombre</label>
+                <input class="form-input" id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+              </div>
+              <div>
+                <label class="form-label" for="correo">Correo</label>
+                <input class="form-input" id="correo" name="correo" type="email" placeholder="tucorreo@ejemplo.com" required />
+              </div>
+              <div>
+                <label class="form-label" for="telefono">Teléfono</label>
+                <input class="form-input" id="telefono" name="telefono" type="tel" placeholder="+51 ..." />
+              </div>
+              <div>
+                <label class="form-label" for="empresa">Empresa de interés</label>
+                <select class="form-input" id="empresa" name="empresa">
+                  <option value="">Selecciona una opción</option>
+                  {companies.map((c) => <option>{c.name}</option>)}
+                  <option>Otra consulta</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="form-label" for="mensaje">Mensaje</label>
+                <textarea class="form-input" id="mensaje" name="mensaje" rows="7" placeholder="¿En qué podemos ayudarte?" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-shine mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2">
+              Enviar mensaje <DynamicIcon icon="FaPaperPlane" />
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- volver arriba -->
+  <button type="button" data-to-top aria-label="Volver arriba" class="asiu-top grid size-12 place-items-center rounded-full bg-primary text-white shadow-lg hover:brightness-125">
+    <DynamicIcon icon="FaArrowUp" />
+  </button>
+
+  <script is:inline defer src="/scripts/asiu.js"></script>
+</Base>

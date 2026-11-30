@@ -1,0 +1,30 @@
+{
+  "main": [
+    { "name": "Inicio", "url": "/" },
+    { "name": "Nosotros", "url": "/#historia" },
+    { "name": "Sectores", "url": "/#sectores" },
+    { "name": "Productos", "url": "/#productos" },
+    { "name": "Empresas", "url": "/#empresas" },
+    { "name": "Contacto", "url": "/#contacto" }
+  ],
+  "footer_col_1_title": "Grupo",
+  "footer_col_2_title": "Sectores",
+  "footer_col_3_title": "Contacto",
+  "footer_primary": [
+    { "name": "Inicio", "url": "/" },
+    { "name": "Nuestra historia", "url": "/#historia" },
+    { "name": "Nuestras empresas", "url": "/#empresas" },
+    { "name": "Por qué elegirnos", "url": "/#valores" }
+  ],
+  "footer_resource": [
+    { "name": "Transporte", "url": "/#sectores" },
+    { "name": "Comercialización", "url": "/#sectores" },
+    { "name": "Servicios digitales", "url": "/#sectores" },
+    { "name": "Construcción", "url": "/#sectores" }
+  ],
+  "footer_legal": [
+    { "name": "Escríbenos", "url": "/#contacto" },
+    { "name": "Ubicación", "url": "/#contacto" },
+    { "name": "Política de privacidad", "url": "/privacy-policy" }
+  ]
+}

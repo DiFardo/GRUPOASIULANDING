@@ -1,0 +1,40 @@
+{
+  "site": {
+    "title": "Grupo ASIU",
+    "base_url": "http://localhost:4321",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/asiu/favicon.svg",
+    "logo": "/images/asiu/logo-asiu-blanco.png",
+    "logo_width": "150",
+    "logo_height": "40",
+    "logo_text": "Grupo ASIU"
+  },
+  "settings": {
+    "sticky_header": true
+  },
+  "params": {
+    "contact_form_action": "#",
+    "checklist_form_action": "#",
+    "apply_form_action": "#",
+    "copyright": "Copyright &copy; 2026 <strong>Grupo ASIU</strong> · Chiclayo, Lambayeque – Perú. Todos los derechos reservados.",
+    "footer_tagline": "Grupo empresarial peruano con presencia en transporte, comercialización, servicios digitales y construcción.",
+    "footer_email": "",
+    "footer_phone": "",
+    "footer_address": "Calle Carlos Castañeda N° 255, Chiclayo, Lambayeque – Perú"
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Contáctanos",
+    "link": "/#contacto"
+  },
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": "GTM-XXXXXX"
+  },
+  "metadata": {
+    "meta_author": "Grupo ASIU",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "Grupo ASIU: grupo empresarial de Lambayeque, Perú, con empresas en transporte, comercialización de motocicletas, servicios digitales y construcción."
+  }
+}
