@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Grupo ASIU",
-    "base_url": "http://localhost:4321",
+    "base_url": "https://grupoasiu.com",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/images/asiu/favicon.svg",

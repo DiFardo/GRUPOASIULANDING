@@ -5,7 +5,7 @@
   "name": "automark-astro",
   "compatibility_date": "2026-03-02",
   "assets": {
-    "directory": "./dist",
+    "directory": "./dist/client",
     "not_found_handling": "404-page"
   }
 }

@@ -1,5 +1,6 @@
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
+import node from "@astrojs/node";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
@@ -48,9 +49,13 @@ const fontsConfig = Object.entries(theme.fonts.font_family)
     };
   });
 
+// Vercel builds set the VERCEL env var; anywhere else (VPS/Hestia, Docker)
+// the standalone Node adapter is used so /api routes keep working.
+const onVercel = Boolean(process.env.VERCEL) || process.env.DEPLOY_TARGET === "vercel";
+
 // https://astro.build/config
 export default defineConfig({
-  adapter: vercel(),
+  adapter: onVercel ? vercel() : node({ mode: "standalone" }),
   site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
   base: config.site.base_path ? config.site.base_path : "/",
   trailingSlash: config.site.trailing_slash ? "always" : "never",

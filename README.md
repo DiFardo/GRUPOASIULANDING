@@ -112,6 +112,13 @@ Stripe handles subscriptions and one-time payments, syncing status back to GHL v
 yarn build
 ```
 
+El build genera `dist/client` (HTML estático) y `dist/server/entry.mjs` (rutas `/api`).
+El adaptador de `@astrojs/node` se usa por defecto; en Vercel se mantiene el adaptador de Vercel.
+
+## 🚀Deploy en VPS con HestiaCP
+
+Ver [docs/deploy-hestia.md](docs/deploy-hestia.md) (Node + PM2, proxy de `/api` en nginx y variables de entorno).
+
 ## 📝 Edit Content with CMS
 
 This template comes pre-configured with [**Sitepins**](https://sitepins.com/?aff=tfgithub), a Git-based Headless CMS designed for seamless content management.
